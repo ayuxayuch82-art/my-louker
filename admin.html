@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="my loker — Panel admin untuk mengelola lowongan part-time.">
+<title>my loker — Panel Admin</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="bg-fx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grain"></div>
+
+<header class="nav admin-top">
+  <div class="wrap admin-top-in">
+    <h1>
+      <span class="logo" style="width:34px;height:34px;font-size:17px">💼</span>
+      my loker <span class="tag-admin">ADMIN</span>
+    </h1>
+    <div class="admin-actions">
+      <a href="index.html" class="btn btn-outline">← Lihat situs</a>
+      <button class="btn btn-outline" id="exportBtn">⬇️ Export JSON</button>
+      <button class="btn btn-outline" id="importBtn">⬆️ Import JSON</button>
+      <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+      <button class="btn btn-primary" id="resetBtn">♻️ Reset ke data awal</button>
+    </div>
+  </div>
+</header>
+
+<main class="admin-wrap">
+
+  <!-- DASHBOARD -->
+  <section class="admin-section">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="m7 14 3-3 3 3 5-5"/></svg> Ringkasan</h2>
+    <div class="dash-grid">
+      <div class="dash-cell"><div class="n" id="dTotal">0</div><div class="l">Total lowongan</div></div>
+      <div class="dash-cell"><div class="n" id="dCompanies">0</div><div class="l">Perusahaan</div></div>
+      <div class="dash-cell"><div class="n" id="dCats">0</div><div class="l">Kategori</div></div>
+      <div class="dash-cell"><div class="n" id="dRemote">0</div><div class="l">Lowongan remote</div></div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="admin-section">
+    <h2 id="formTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg> Tambah Lowongan Baru</h2>
+    <p class="hint">Isi form berikut. Semua field divalidasi & disanitasi sebelum disimpan. Nomor HP pakai format 62xxx (cth: 6281244556677). Tag dipisah koma, tugas dipisah baris baru.</p>
+    <form id="jobForm" autocomplete="off">
+      <div class="form-grid">
+        <div class="full">
+          <label for="fTitle">Judul lowongan *</label>
+          <input type="text" id="fTitle" maxlength="120" placeholder="cth: Barista Cafe Part-Time">
+        </div>
+        <div>
+          <label for="fCompany">Perusahaan *</label>
+          <input type="text" id="fCompany" maxlength="120" placeholder="cth: Kopi Kita Makassar">
+        </div>
+        <div>
+          <label for="fCategory">Kategori *</label>
+          <select id="fCategory">
+            <option value="">— pilih —</option>
+            <option value="Kuliner">Kuliner</option>
+            <option value="Pendidikan">Pendidikan</option>
+            <option value="Digital">Digital</option>
+            <option value="Retail">Retail</option>
+            <option value="Event">Event</option>
+            <option value="Kreatif">Kreatif</option>
+            <option value="Logistik">Logistik</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div>
+          <label for="fArea">Area *</label>
+          <input type="text" id="fArea" maxlength="60" placeholder="cth: Panakkukang">
+        </div>
+        <div>
+          <label for="fSchedule">Jadwal *</label>
+          <select id="fSchedule">
+            <option value="">— pilih —</option>
+            <option value="Weekend">Weekend</option>
+            <option value="Malam">Shift malam</option>
+            <option value="Fleksibel">Fleksibel</option>
+            <option value="Sore">Shift sore</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="fAddress">Alamat lengkap</label>
+          <input type="text" id="fAddress" maxlength="200" placeholder="cth: Jl. Boulevard No.12, Panakkukang, Makassar">
+        </div>
+        <div>
+          <label for="fLat">Latitude *</label>
+          <input type="number" id="fLat" step="any" placeholder="cth: -5.1600">
+        </div>
+        <div>
+          <label for="fLng">Longitude *</label>
+          <input type="number" id="fLng" step="any" placeholder="cth: 119.4400">
+        </div>
+        <div>
+          <label for="fSalary">Gaji *</label>
+          <input type="number" id="fSalary" min="0" step="1" placeholder="cth: 35000">
+        </div>
+        <div>
+          <label for="fSalaryUnit">Satuan gaji *</label>
+          <select id="fSalaryUnit">
+            <option value="">— pilih —</option>
+            <option value="bulan">per bulan</option>
+            <option value="hari">per hari</option>
+            <option value="jam">per jam</option>
+            <option value="event">per event</option>
+            <option value="dokumen">per dokumen</option>
+            <option value="komisi">komisi</option>
+          </select>
+        </div>
+        <div>
+          <label for="fHours">Jam / minggu *</label>
+          <input type="number" id="fHours" min="1" step="1" placeholder="cth: 20">
+        </div>
+        <div>
+          <label for="fPosted">Diposting (hari lalu) *</label>
+          <input type="number" id="fPosted" min="0" step="1" placeholder="cth: 1">
+        </div>
+        <div class="full">
+          <label for="fPhone">Nomor WhatsApp *</label>
+          <input type="tel" id="fPhone" maxlength="15" placeholder="62xxx (cth: 6281244556677)">
+        </div>
+        <div class="full">
+          <label for="fTags">Tag (pisah koma)</label>
+          <input type="text" id="fTags" placeholder="cth: Barista, Cafe, Coffee">
+        </div>
+        <div class="full">
+          <label for="fDuties">Tugas utama (satu per baris)</label>
+          <textarea id="fDuties" placeholder="Meresepkan minuman sesuai standar&#10;Melayani pelanggan dengan ramah"></textarea>
+        </div>
+        <div class="full">
+          <label for="fDesc">Deskripsi singkat</label>
+          <textarea id="fDesc" maxlength="600" placeholder="Deskripsi pekerjaan untuk pelamar..."></textarea>
+        </div>
+        <div class="full">
+          <label><input type="checkbox" id="fRemote" style="width:auto;margin-right:8px"> Bisa dikerjakan remote (dari rumah/kos)</label>
+        </div>
+      </div>
+      <div class="form-msg" id="formMsg"></div>
+      <div class="form-foot">
+        <button type="submit" class="btn btn-primary" id="submitBtn">➕ Tambah Lowongan</button>
+        <button type="button" class="btn btn-outline" id="cancelBtn" style="display:none">Batal edit</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- TABLE -->
+  <section class="admin-section">
+    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3h18v18H3z"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg> Daftar Lowongan</h2>
+    <p class="hint">Klik <b>Edit</b> untuk mengubah, <b>Hapus</b> untuk menghapus. Perubahan tersimpan di browser (localStorage).</p>
+    <div class="table-wrap">
+      <table class="jobs">
+        <thead>
+          <tr>
+            <th>ID</th><th>Judul</th><th>Perusahaan</th><th>Kategori</th><th>Area</th><th>Gaji</th><th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="jobsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span id="toastText">Tersimpan</span></div>
+
+<footer>
+  <div class="wrap">
+    <div class="brand-mini"><div class="logo">💼</div> my loker — admin</div>
+    <p>Panel admin untuk mengelola lowongan part-time. Data tersimpan lokal di browser ini.</p>
+  </div>
+</footer>
+
+<script src="js/utils.js"></script>
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
