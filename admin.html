@@ -3,8 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1838">
 <meta name="description" content="my loker — Panel admin untuk mengelola lowongan part-time.">
 <title>my loker — Panel Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/admin.css">
 </head>
@@ -20,10 +24,10 @@
     </h1>
     <div class="admin-actions">
       <a href="index.html" class="btn btn-outline">← Lihat situs</a>
-      <button class="btn btn-outline" id="exportBtn">⬇️ Export JSON</button>
-      <button class="btn btn-outline" id="importBtn">⬆️ Import JSON</button>
+      <button type="button" class="btn btn-outline" id="exportBtn">⬇️ Export JSON</button>
+      <button type="button" class="btn btn-outline" id="importBtn">⬆️ Import JSON</button>
       <input type="file" id="importFile" accept="application/json,.json" style="display:none">
-      <button class="btn btn-primary" id="resetBtn">♻️ Reset ke data awal</button>
+      <button type="button" class="btn btn-primary" id="resetBtn">♻️ Reset ke data awal</button>
     </div>
   </div>
 </header>
@@ -42,8 +46,8 @@
   </section>
 
   <!-- FORM -->
-  <section class="admin-section">
-    <h2 id="formTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg> Tambah Lowongan Baru</h2>
+  <section class="admin-section" id="formSection">
+    <h2 id="formTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg> <span id="formTitleText">Tambah Lowongan Baru</span></h2>
     <p class="hint">Isi form berikut. Semua field divalidasi & disanitasi sebelum disimpan. Nomor HP pakai format 62xxx (cth: 6281244556677). Tag dipisah koma, tugas dipisah baris baru.</p>
     <form id="jobForm" autocomplete="off">
       <div class="form-grid">
@@ -136,7 +140,7 @@
           <textarea id="fDesc" maxlength="600" placeholder="Deskripsi pekerjaan untuk pelamar..."></textarea>
         </div>
         <div class="full">
-          <label><input type="checkbox" id="fRemote" style="width:auto;margin-right:8px"> Bisa dikerjakan remote (dari rumah/kos)</label>
+          <label class="check-row" for="fRemote"><input type="checkbox" id="fRemote"> <span>Bisa dikerjakan remote (dari rumah/kos)</span></label>
         </div>
       </div>
       <div class="form-msg" id="formMsg"></div>
