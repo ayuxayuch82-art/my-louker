@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="my loker — Lowongan part-time untuk mahasiswa di Makassar dan sekitarnya. Gratis, tanpa biaya, terjangkau untuk semua.">
+<title>my loker — Lowongan Part-Time Mahasiswa Makassar</title>
+<style>
+  :root{
+    --bg-0:#060f29;
+    --bg-1:#0a1838;
+    --bg-2:#0e2a5e;
+    --blue-50:#eff6ff;
+    --blue-200:#bfdbfe;
+    --blue-400:#60a5fa;
+    --blue-500:#3b82f6;
+    --blue-600:#2563eb;
+    --cyan-400:#22d3ee;
+    --cyan-300:#67e8f9;
+    --ink:#e8f0ff;
+    --ink-soft:#9fb3d6;
+    --ink-dim:#6b7fa3;
+    --glass:rgba(255,255,255,0.055);
+    --glass-2:rgba(255,255,255,0.08);
+    --stroke:rgba(120,170,255,0.18);
+    --stroke-2:rgba(120,170,255,0.32);
+    --radius:18px;
+    --shadow:0 20px 50px -20px rgba(0,0,0,0.7);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+    background:var(--bg-1);
+    color:var(--ink);
+    line-height:1.55;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* Animated background blobs */
+  .bg-fx{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+    radial-gradient(1200px 700px at 80% -10%, #13306b 0%, transparent 60%),
+    radial-gradient(1000px 600px at 10% 110%, #0b1f4d 0%, transparent 55%),
+    linear-gradient(180deg,#0a1838 0%,#060f29 100%);
+  }
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 18s ease-in-out infinite}
+  .blob.b1{width:480px;height:480px;background:radial-gradient(circle,#3b82f6,transparent 70%);top:-120px;left:-100px}
+  .blob.b2{width:540px;height:540px;background:radial-gradient(circle,#22d3ee,transparent 70%);top:30%;right:-160px;animation-delay:-6s}
+  .blob.b3{width:420px;height:420px;background:radial-gradient(circle,#6366f1,transparent 70%);bottom:-140px;left:30%;animation-delay:-11s}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,25px) scale(0.95)}}
+  /* Grain overlay */
+  .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.04;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,28px)}
+
+  /* Navbar */
+  header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,18,46,0.62);border-bottom:1px solid var(--stroke)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-0.3px}
+  .logo{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#3b82f6,#22d3ee);box-shadow:0 8px 24px -6px rgba(34,211,238,.55);font-size:20px}
+  .brand b{background:linear-gradient(90deg,#60a5fa,#67e8f9,#60a5fa);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 6s linear infinite;font-size:1.18rem}
+  @keyframes shine{to{background-position:200% center}}
+  .brand span{font-weight:500;color:var(--ink-soft)}
+  .nav-right{display:flex;align-items:center;gap:10px}
+  .btn-ghost{border:1px solid var(--stroke);background:var(--glass);color:var(--ink);padding:9px 14px;border-radius:11px;cursor:pointer;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px;transition:.2s}
+  .btn-ghost:hover{border-color:var(--stroke-2);background:var(--glass-2);transform:translateY(-1px)}
+  .btn-ghost .dot{width:8px;height:8px;border-radius:50%;background:#f43f5e;box-shadow:0 0 10px #f43f5e}
+  .badge-free{font-size:12px;font-weight:800;color:#04121f;background:linear-gradient(90deg,#67e8f9,#60a5fa);padding:4px 10px;border-radius:99px;letter-spacing:.4px}
+
+  /* Hero */
+  .hero{padding:clamp(40px,8vw,72px) 0 26px;text-align:center;position:relative}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--cyan-300);border:1px solid var(--stroke-2);background:var(--glass);padding:6px 14px;border-radius:99px;margin-bottom:18px}
+  .eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:#22d3ee;box-shadow:0 0 0 0 rgba(34,211,238,.7);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,211,238,.7)}70%{box-shadow:0 0 0 12px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+  h1.title{font-size:clamp(2.1rem,6vw,3.7rem);line-height:1.05;letter-spacing:-1.2px;font-weight:900;margin-bottom:14px}
+  h1.title .grad{background:linear-gradient(120deg,#fff 10%,#bfdbfe 40%,#67e8f9 70%,#60a5fa 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{color:var(--ink-soft);font-size:clamp(1rem,2.2vw,1.18rem);max-width:680px;margin:0 auto 26px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:30px}
+  .btn{border:none;cursor:pointer;font-weight:700;font-size:15px;padding:13px 22px;border-radius:13px;display:inline-flex;align-items:center;gap:9px;transition:.2s;text-decoration:none}
+  .btn-primary{background:linear-gradient(120deg,#3b82f6,#22d3ee);color:#04121f;box-shadow:0 14px 30px -10px rgba(34,211,238,.6)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 38px -10px rgba(34,211,238,.75)}
+  .btn-primary:disabled{opacity:.6;cursor:wait;transform:none}
+  .btn-outline{background:var(--glass);border:1px solid var(--stroke-2);color:var(--ink)}
+  .btn-outline:hover{background:var(--glass-2);transform:translateY(-2px)}
+  .trust{display:flex;flex-wrap:wrap;gap:18px 26px;justify-content:center;color:var(--ink-dim);font-size:13px}
+  .trust span{display:inline-flex;align-items:center;gap:7px}
+  .trust svg{width:15px;height:15px;color:var(--cyan-300)}
+
+  /* Location banner */
+  .loc-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:var(--glass);border:1px solid var(--stroke);border-radius:14px;padding:12px 18px;margin:0 auto 22px;max-width:680px;font-size:14px}
+  .loc-bar .pin{color:var(--cyan-300)}
+  .loc-bar .lbl{color:var(--ink-soft)}
+  .loc-bar strong{color:var(--ink)}
+  .loc-bar button{background:none;border:none;color:var(--blue-400);cursor:pointer;font-weight:700;text-decoration:underline;font-size:13px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 30px}
+  .stat{background:var(--glass);border:1px solid var(--stroke);border-radius:14px;padding:14px 16px;text-align:center}
+  .stat .n{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:900;background:linear-gradient(90deg,#67e8f9,#60a5fa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .stat .l{font-size:12px;color:var(--ink-dim);margin-top:2px}
+
+  /* Filter bar */
+  .filters{background:var(--glass);border:1px solid var(--stroke);border-radius:var(--radius);padding:16px;margin-bottom:22px}
+  .frow{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:11px;align-items:end}
+  .frow.t2{grid-template-columns:1fr 1fr 1fr;margin-top:11px}
+  .fld label{display:block;font-size:12px;color:var(--ink-dim);margin-bottom:6px;font-weight:600;letter-spacing:.3px}
+  .fld input,.fld select{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--stroke-2);background:rgba(7,16,38,0.7);color:var(--ink);font-size:14px;font-family:inherit;transition:.2s}
+  .fld input:focus,.fld select:focus{outline:none;border-color:var(--cyan-400);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+  .fld select{cursor:pointer}
+  .fld select option{background:#0a1838;color:var(--ink)}
+  .seg{display:inline-flex;background:rgba(7,16,38,0.7);border:1px solid var(--stroke-2);border-radius:11px;padding:4px;gap:4px}
+  .seg button{flex:1;border:none;background:none;color:var(--ink-soft);font-size:13px;font-weight:700;padding:8px 10px;border-radius:8px;cursor:pointer;transition:.2s;white-space:nowrap}
+  .seg button.active{background:linear-gradient(120deg,#3b82f6,#22d3ee);color:#04121f}
+  .search-icon{position:relative}
+  .search-icon input{padding-left:38px}
+  .search-icon svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--ink-dim)}
+
+  /* Results header */
+  .res-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+  .res-head h2{font-size:1.25rem;font-weight:800;letter-spacing:-.3px}
+  .res-head h2 .cnt{color:var(--cyan-300);font-size:1rem;margin-left:6px}
+  .res-head .sort{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-dim)}
+
+  /* Job grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+  .card{background:var(--glass);border:1px solid var(--stroke);border-radius:var(--radius);padding:18px;position:relative;transition:.25s;overflow:hidden;display:flex;flex-direction:column}
+  .card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(59,130,246,.08),transparent 40%);opacity:0;transition:.25s;pointer-events:none}
+  .card:hover{transform:translateY(-4px);border-color:var(--stroke-2);box-shadow:var(--shadow)}
+  .card:hover::before{opacity:1}
+  .card-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:13px}
+  .avatar{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#04121f;flex-shrink:0;box-shadow:0 6px 18px -6px rgba(34,211,238,.4)}
+  .card-meta{flex:1;min-width:0}
+  .card-meta .co{font-size:12.5px;color:var(--ink-dim);font-weight:600}
+  .card-meta h3{font-size:1.04rem;font-weight:700;letter-spacing:-.2px;margin-top:1px;line-height:1.3}
+  .bm-btn{position:absolute;top:14px;right:14px;background:var(--glass);border:1px solid var(--stroke);width:34px;height:34px;border-radius:10px;cursor:pointer;display:grid;place-items:center;color:var(--ink-dim);transition:.2s}
+  .bm-btn:hover{color:#f43f5e;border-color:#f43f5e}
+  .bm-btn.active{color:#f43f5e;border-color:#f43f5e;background:rgba(244,63,94,.12)}
+  .bm-btn svg{width:16px;height:16px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .tag{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:7px;background:rgba(96,165,250,.12);color:var(--blue-200);border:1px solid rgba(96,165,250,.22)}
+  .tag.cat{background:rgba(34,211,238,.12);color:var(--cyan-300);border-color:rgba(34,211,238,.22)}
+  .tag.dist{background:rgba(99,102,241,.14);color:#c7d2fe;border-color:rgba(99,102,241,.26)}
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:13px;color:var(--ink-soft);margin-bottom:14px}
+  .info div{display:flex;flex-direction:column;gap:1px}
+  .info .k{font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.5px}
+  .info .v{color:var(--ink);font-weight:600}
+  .card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--stroke)}
+  .posted{font-size:12px;color:var(--ink-dim)}
+  .detail-btn{background:var(--glass-2);border:1px solid var(--stroke-2);color:var(--ink);font-size:13px;font-weight:700;padding:8px 14px;border-radius:10px;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+  .detail-btn:hover{background:linear-gradient(120deg,#3b82f6,#22d3ee);color:#04121f;border-color:transparent}
+
+  .empty{text-align:center;padding:60px 20px;color:var(--ink-dim)}
+  .empty svg{width:54px;height:54px;margin-bottom:14px;color:var(--blue-500);opacity:.7}
+  .empty h3{color:var(--ink);font-size:1.1rem;margin-bottom:6px}
+
+  /* Modal */
+  .overlay{position:fixed;inset:0;background:rgba(4,9,22,0.78);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .25s}
+  .overlay.show{display:flex;opacity:1}
+  .modal{background:linear-gradient(180deg,#0c1c46,#0a1838);border:1px solid var(--stroke-2);border-radius:22px;max-width:580px;width:100%;max-height:88vh;overflow-y:auto;padding:0;box-shadow:var(--shadow);transform:scale(.96);transition:transform .25s}
+  .overlay.show .modal{transform:scale(1)}
+  .modal-head{padding:22px 22px 16px;border-bottom:1px solid var(--stroke);position:relative}
+  .close{position:absolute;top:16px;right:16px;background:var(--glass);border:1px solid var(--stroke);width:32px;height:32px;border-radius:10px;cursor:pointer;color:var(--ink-soft);display:grid;place-items:center}
+  .close:hover{color:#fff;background:rgba(244,63,94,.15);border-color:#f43f5e}
+  .modal-head .row{display:flex;gap:14px;align-items:flex-start}
+  .modal-head .avatar{width:56px;height:56px;font-size:22px}
+  .modal-head .co{font-size:13px;color:var(--ink-dim);font-weight:600}
+  .modal-head h2{font-size:1.32rem;font-weight:800;letter-spacing:-.3px;margin-top:2px;line-height:1.25}
+  .modal-body{padding:20px 22px 22px}
+  .m-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+  .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+  .m-cell{background:var(--glass);border:1px solid var(--stroke);border-radius:12px;padding:12px 14px}
+  .m-cell .k{font-size:11px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+  .m-cell .v{color:var(--ink);font-weight:700;font-size:14px}
+  .m-cell.full{grid-column:1/-1}
+  .m-section{margin-bottom:16px}
+  .m-section h4{font-size:13px;color:var(--cyan-300);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;font-weight:700}
+  .m-section p{color:var(--ink-soft);font-size:14px;line-height:1.65}
+  .m-section ul{list-style:none;padding-left:0}
+  .m-section ul li{color:var(--ink-soft);font-size:14px;padding:5px 0 5px 22px;position:relative;line-height:1.5}
+  .m-section ul li::before{content:'';position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,#3b82f6,#22d3ee)}
+  .m-map{height:170px;border-radius:12px;border:1px solid var(--stroke);overflow:hidden;margin-bottom:18px;background:#081534;position:relative}
+  .m-map iframe{width:100%;height:100%;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.7)}
+  .m-actions{display:flex;gap:10px;margin-top:6px}
+  .m-actions .btn{flex:1;justify-content:center}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:#0c1c46;border:1px solid var(--stroke-2);color:var(--ink);padding:13px 20px;border-radius:13px;font-size:14px;font-weight:600;z-index:200;transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow);display:flex;align-items:center;gap:10px}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast svg{width:18px;height:18px;color:var(--cyan-300)}
+
+  footer{margin-top:50px;border-top:1px solid var(--stroke);padding:30px 0 40px;text-align:center;color:var(--ink-dim);font-size:13px}
+  footer .brand-mini{display:inline-flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--ink-soft);font-weight:700}
+  footer .logo{width:26px;height:26px;font-size:14px;border-radius:8px}
+  footer a{color:var(--blue-400);text-decoration:none}
+
+  /* Responsive */
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .frow{grid-template-columns:1fr 1fr}
+    .frow.t2{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .nav-right .btn-ghost span.label{display:none}
+    .frow{grid-template-columns:1fr}
+    .info{grid-template-columns:1fr 1fr}
+    .m-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .hero-cta .btn{flex:1;justify-content:center}
+    .trust{gap:12px 18px}
+  }
+</style>
+</head>
+<body>
+<div class="bg-fx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grain"></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="brand">
+      <div class="logo">💼</div>
+      <div><b>my loker</b><br><span style="font-size:11px">Part-time untuk mahasiswa</span></div>
+    </a>
+    <div class="nav-right">
+      <button class="btn-ghost" id="navBookmark"><span>🔖</span><span class="label">Tersimpan</span> <span class="dot" id="bmDot" style="display:none"></span></button>
+      <span class="badge-free">GRATIS 100%</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <div class="eyebrow"><span class="pulse"></span> Lowongan diperbarui tiap minggu · Makassar & sekitarnya</div>
+  <h1 class="title">Cari <span class="grad">lowongan part-time</span><br>sekitar kampusmu</h1>
+  <p class="sub">my loker mengumpulkan lowongan part-time di Makassar dan sekitarnya yang cocok untuk mahasiswa. Bebas biaya, bebas pendaftaran berbayar — cukup buka, izinkan lokasi, dan lamar langsung.</p>
+  <div class="hero-cta">
+    <button class="btn btn-primary" id="locateBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+      Gunakan lokasi saya
+    </button>
+    <a href="#lowongan" class="btn btn-outline">Lihat semua lowongan</a>
+  </div>
+  <div class="trust">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Tanpa biaya pendaftaran</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Lamar langsung via WhatsApp</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Diurutkan dari yang terdekat</span>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="loc-bar" id="locBar">
+    <svg class="pin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    <span class="lbl">Lokasi:</span> <strong id="locText">belum diketahui</strong>
+    <button id="locBtn">aktifkan lokasi</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n" id="stJobs">0</div><div class="l">Lowongan aktif</div></div>
+    <div class="stat"><div class="n" id="stCo">0</div><div class="l">Perusahaan</div></div>
+    <div class="stat"><div class="n" id="stCat">0</div><div class="l">Kategori</div></div>
+    <div class="stat"><div class="n" id="stArea">0</div><div class="l">Area tercakup</div></div>
+  </div>
+
+  <div class="filters" id="filters">
+    <div class="frow">
+      <div class="fld search-icon">
+        <label>Cari lowongan / perusahaan</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="search" placeholder="cth: barista, tutor, kasir, admin...">
+      </div>
+      <div class="fld">
+        <label>Kategori</label>
+        <select id="cat"><option value="">Semua kategori</option></select>
+      </div>
+      <div class="fld">
+        <label>Jarak maks.</label>
+        <select id="dist">
+          <option value="">Semua jarak</option>
+          <option value="2">≤ 2 km</option>
+          <option value="5">≤ 5 km</option>
+          <option value="10">≤ 10 km</option>
+          <option value="20">≤ 20 km</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label>Urutkan</label>
+        <select id="sort">
+          <option value="dist">Terdekat dari saya</option>
+          <option value="recent">Terbaru diposting</option>
+          <option value="salary">Gaji tertinggi</option>
+          <option value="title">A → Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="frow t2">
+      <div class="fld">
+        <label>Area</label>
+        <select id="area"><option value="">Semua area</option></select>
+      </div>
+      <div class="fld">
+        <label>Jadwal</label>
+        <select id="sched">
+          <option value="">Semua jadwal</option>
+          <option value="Weekend">Weekend saja</option>
+          <option value="Malam">Shift malam</option>
+          <option value="Fleksibel">Fleksibel</option>
+          <option value="Sore">Shift sore</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label>Tipe</label>
+        <div class="seg" id="typeSeg">
+          <button data-v="" class="active">Semua</button>
+          <button data-v="onsite">On-site</button>
+          <button data-v="remote">Remote</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lowongan">
+    <div class="res-head">
+      <h2>Lowongan part-time <span class="cnt" id="resCount"></span></h2>
+      <div class="sort" id="sortInfo"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg><span id="toastText">Tersimpan</span></div>
+
+<footer>
+  <div class="wrap">
+    <div class="brand-mini"><div class="logo">💼</div> my loker</div>
+    <p>Platform lowongan part-time untuk mahasiswa Makassar & sekitarnya. Gratis, terbuka, dan dapat diakses siapa saja.</p>
+    <p style="margin-top:8px">Dibuat untuk para pejuang skripsi & isi dompet 🫶 · Data lowongan bersifat contoh dan dapat dikembangkan.</p>
+  </div>
+</footer>
+
+<script>
+/* ===================== DATA LOWONGAN ===================== */
+/* Koordinat area nyata Makassar & sekitarnya. Phone = format 62xxx untuk WhatsApp. */
+const JOBS = [
+  {id:1,title:"Barista Cafe Part-Time",company:"Kopi Kita Makassar",category:"Kuliner",type:"onsite",
+   area:"Panakkukang",address:"Jl. Boulevard No.12, Panakkukang, Makassar",
+   lat:-5.1600,lng:119.4400,salary:35000,salaryUnit:"hari",schedule:"Fleksibel",weeklyHours:20,
+   phone:"6281244556677",posted:1,tags:["Barista","Cafe","Coffee"],remote:false,
+   desc:"Membantu operasional kafe: meracik kopi, melayani pelanggan, dan menjaga kebersihan area. Pelatihan disediakan, cocok untuk mahasiswa yang suka ngobrol dan belajar hal baru.",
+   duties:["Meresepkan minuman sesuai standar","Melayani pelanggan dengan ramah","Menjaga kebersihan bar & area duduk","Membantu closing kasir"]},
+  {id:2,title:"Tutor Matematika SMA",company:"Bimbel Cendekia Makassar",category:"Pendidikan",type:"onsite",
+   area:"Rappocini",address:"Jl. Sultan Alauddin No.88, Rappocini, Makassar",
+   lat:-5.1300,lng:119.4800,salary:50000,salaryUnit:"jam",schedule:"Sore",weeklyHours:12,
+   phone:"6281340011223",posted:3,tags:["Tutor","Matematika","SMA"],remote:false,
+   desc:"Mengajar privat/group siswa SMA untuk persiapan UTBK & ujian sekolah. Diharapkan IPK minimal 3.0 dan menguasai materi Matematika SMA.",
+   duties:["Menyiapkan materi sesuai silabus","Mengajar 2-3 sesi per sore","Membuat latihan & evaluasi","Komunikasi dengan ortu via grup"]},
+  {id:3,title:"Admin Sosial Media & Konten",company:"Distrotech Jaya",category:"Digital",type:"remote",
+   area:"Remote",address:"Bisa dikerjakan dari mana saja",lat:-5.1400,lng:119.4500,
+   salary:1500000,salaryUnit:"bulan",schedule:"Fleksibel",weeklyHours:15,phone:"6281557788990",posted:2,
+   tags:["Sosmed","Admin","Konten"],remote:true,
+   desc:"Mengelola Instagram & TikTok toko retail. Buat konten edukatif-produk 3-4x seminggu. Cocok untuk mahasiswa kreatif yang punya HP bagus dan suka editing.",
+   duties:["Membuat 12 konten/bulan","Reply DM & komentar","Laporan engagement mingguan","Live TikTok 2x/minggu"]},
+  {id:4,title:"Kasir Mini Market Shift Sore",company:"Mega Mart Daya",category:"Retail",type:"onsite",
+   area:"Daya",address:"Jl. Daya No.45, Biringkanaya, Makassar",
+   lat:-5.1700,lng:119.4600,salary:32000,salaryUnit:"hari",schedule:"Sore",weeklyHours:25,
+   phone:"6282145678901",posted:5,tags:["Kasir","Retail","Customer Service"],remote:false,
+   desc:"Melayani transaksi kasir, merapikan etalase, dan membantu pelanggan. Shift sore 14:00-21:00, cocok setelah kuliah pagi.",
+   duties:["Transaksi kasir akurat","Merapikan display produk","Stok opname harian","Layanan pelanggan ramah"]},
+  {id:5,title:"Waiter/Waitress Restoran",company:"Sop Saudara Hj. Aco",category:"Kuliner",type:"onsite",
+   area:"Jenderal Sudirman",address:"Jl. Jenderal Sudirman No.15, Makassar",
+   lat:-5.1480,lng:119.4150,salary:38000,salaryUnit:"hari",schedule:"Fleksibel",weeklyHours:24,
+   phone:"6281222334455",posted:2,tags:["Waiter","Restoran","F&B"],remote:false,
+   desc:"Melayani tamu, mengantar pesanan, dan menjaga kebersihan meja. Termasuk makan staff. Shift lunch & dinner tersedia.",
+   duties:["Menerima pesanan tamu","Mengantar & membersihkan meja","Menjelaskan menu","Membantu dapur saat ramai"]},
+  {id:6,title:"Crew Event Konser Musik",company:"Makassar Event Production",category:"Event",type:"onsite",
+   area:"Tanjung Bunga",address:"Trans Studio, Jl. Metro Tanjung Bunga, Makassar",
+   lat:-5.1856,lng:119.4306,salary:150000,salaryUnit:"event",schedule:"Weekend",weeklyHours:8,
+   phone:"6281334455667",posted:1,tags:["Event","Crew","Weekend"],remote:false,
+   desc:"Bertugas sebagai crew acara konser & festival musik. Bongkar-pasang panggung, kontrol tiket, dan arahkan pengunjung. Dibayar per event.",
+   duties:["Bongkar-pasung panggung","Kontrol & arahkan tiket","Briefing keamanan","Pekerjaan lapangan intens"]},
+  {id:7,title:"Desainer Grafis Freelance",company:"Studio Kreatif Pettarani",category:"Kreatif",type:"remote",
+   area:"Remote",address:"Kerja remote, meeting weekly",lat:-5.1500,lng:119.4350,
+   salary:750000,salaryUnit:"bulan",schedule:"Fleksibel",weeklyHours:10,phone:"6281240001112",posted:4,
+   tags:["Desain","Canva","Illustrator"],remote:true,
+   desc:"Mendesain feed Instagram, banner promosi, dan konten edukasi. Wajib menguasai minimal Canva / Adobe Illustrator. Bisa dikerjakan remote dari kos.",
+   duties:["Desain feed & story IG","Banner & spanduk digital","Konsistensi brand visual","Revisi sesuai brief klien"]},
+  {id:8,title:"Staff Perpustakaan Kampus",company:"Perpustakaan UNHAS",category:"Pendidikan",type:"onsite",
+   area:"Tamalanrea",address:"Kampus UNHAS Tamalanrea, Makassar",
+   lat:-5.1347,lng:119.4853,salary:25000,salaryUnit:"hari",schedule:"Fleksibel",weeklyHours:16,
+   phone:"6281100223344",posted:6,tags:["Perpus","Admin","Kampus"],remote:false,
+   desc:"Membantu sirkulasi buku, merapikan koleksi, dan membantu pengunjung perpustakaan. Khusus mahasiswa aktif UNHAS.",
+   duties:["Layanan peminjaman & pengembalian","Merapikan rak buku","Membantu penelusuran referensi","Patroli ketertiban"]},
+  {id:9,title:"Kurir Paket Sepeda Motor",company:"SiCepat Express Makassar",category:"Logistik",type:"onsite",
+   area:"Mariso",address:"Hub Jl. Sunu, Mariso, Makassar",
+   lat:-5.1550,lng:119.4150,salary:18000,salaryUnit:"hari",salaryExtra:5000,weeklyHours:24,
+   phone:"6281244005566",posted:3,tags:["Kurir","Paket","Delivery"],remote:false,
+   desc:"Mengantar paket di area sekitar. Punya kendaraan sendiri & SIM C. Dibayar harian + insentif per paket sukses.",
+   duties:["Pick-up & delivery paket","Update status pengiriman","Patroli rute efisien","Laporan akhir shift"]},
+  {id:10,title:"Content Creator TikTok",company:"F&B Local Makassar",category:"Digital",type:"remote",
+   area:"Remote",address:"Remote — meeting di kafe",lat:-5.1400,lng:119.4500,
+   salary:1200000,salaryUnit:"bulan",schedule:"Fleksibel",weeklyHours:12,phone:"6281556778899",posted:2,
+   tags:["TikTok","Videografi","Editing"],remote:true,
+   desc:"Membuat konten video pendek review kuliner Makassar. Butuh HP kamera bagus + skill editing (CapCut). Bayaran bulanan + bonus per video viral.",
+   duties:["Shooting 4 video/minggu","Editing CapCut rapi","Riset trending audio","Briefing bareng tim marketing"]},
+  {id:11,title:"Staff Front Desk Kos-kosan",company:"Kost Eksklusif Antang",category:"Lainnya",type:"onsite",
+   area:"Antang",address:"Jl. Antang Raya No.7, Makassar",
+   lat:-5.1100,lng:119.4750,salary:1200000,salaryUnit:"bulan",schedule:"Sore",weeklyHours:28,
+   phone:"6281248889900",posted:7,tags:["Front Desk","Admin","Property"],remote:false,
+   desc:"Menerima tamu, kelola administrasi kos, dan laporkan keluhan. Shift sore 14:00-20:00. Lokasi dekat kawasan Antang.",
+   duties:["Penerimaan tamu & calon anak kos","Cetak kamar & pembayaran","Lapor keluhan maintenance","Update data via Google Sheet"]},
+  {id:12,title:"Penerjemah Dokumen EN-ID",company:"LSP Universitas Negeri",category:"Pendidikan",type:"remote",
+   area:"Remote",address:"Remote freelance per dokumen",lat:-5.1867,lng:119.4478,
+   salary:75000,salaryUnit:"dokumen",schedule:"Fleksibel",weeklyHours:8,phone:"6281255544332",posted:5,
+   tags:["Translate","EN-ID","Freelance"],remote:true,
+   desc:"Menerjemahkan abstrak jurnal & dokumen akademik EN→ID. Dibayar per halaman. Cocok mahasiswa S1 Sastra Inggris / peminatan linguistik.",
+   duties:["Terjemah akurat dengan istilah akademik","Proofread hasil","Pengiriman sesuai deadline","Komunikasi via email"]},
+  {id:13,title:"Promoter Produk Elektronik",company:"Erafone Mall Ratu Indah",category:"Retail",type:"onsite",
+   area:"Mamajang",address:"Mall Ratu Indah, Jl. Metro, Makassar",
+   lat:-5.1500,lng:119.4070,salary:45000,salaryUnit:"hari",schedule:"Weekend",weeklyHours:16,
+   phone:"6281243322110",posted:4,tags:["Promoter","Sales","Gadget"],remote:false,
+   desc:"Mempromosikan & menjual produk elektronik (HP, aksesoris) di gerai. Target harian. Bonus komisi per unit terjual. Shift weekend.",
+   duties:["Approach pelanggan","Demo produk","Closing penjualan","Merapikan display gerai"]},
+  {id:14,title:"Operator Sound & Light Studio",company:"Gammalab Audio Studio",category:"Event",type:"onsite",
+   area:"Karebosi",address:"Jl. Ahmad Yani No.22, Karebosi, Makassar",
+   lat:-5.1450,lng:119.4200,salary:60000,salaryUnit:"hari",schedule:"Malam",weeklyHours:18,
+   phone:"6281246677889",posted:8,tags:["Audio","Lighting","Teknik"],remote:false,
+   desc:"Mengoperasikan perangkat sound & lighting untuk event/acara kampus. Pelatihan teknis diberikan. Shift malam saat ada acara.",
+   duties:["Setup & teardown alat","Operasikan mixer & DMX","Troubleshooting lapangan","Merawat peralatan studio"]},
+  {id:15,title:"Asisten Apoteker Shift",company:"Apotek Kimia Farma Panakkukang",category:"Lainnya",type:"onsite",
+   area:"Panakkukang",address:"Jl. Andi Mappa Banyang, Panakkukang, Makassar",
+   lat:-5.1650,lng:119.4350,salary:40000,salaryUnit:"hari",schedule:"Sore",weeklyHours:20,
+   phone:"6281249988776",posted:3,tags:["Apotek","Farmasi","Kasir"],remote:false,
+   desc:"Membantu apoteker dalam pelayanan resep, etalase obat, dan kasir. Khusus mahasiswa Farmasi aktif semester 4+.",
+   duties:["Pelayanan resep non-racik","Etalase & stok obat","Kasir apotek","Catat retur & expired"]},
+  {id:16,title:"Marketing Online Shop",company:"Somba Fashion Store",category:"Retail",type:"remote",
+   area:"Remote",address:"Remote — koordinasi via WA",lat:-5.1400,lng:119.4050,
+   salary:1000000,salaryUnit:"bulan",schedule:"Fleksibel",weeklyHours:14,phone:"6281241122334",posted:2,
+   tags:["Marketing","Admin","OL Shop"],remote:true,
+   desc:"Mengelola WhatsApp Business & Shopee shop fashion wanita. Reply chat calon pembeli, update stok, dan proses order. Cocok mahasiswa perempuan.",
+   duties:["Reply chat cepat & ramah","Update stok di marketplace","Cek resi & komplain","Laporan penjualan harian"]},
+  {id:17,title:"Server Helper Restaurant",company:"Nelayan Seafood Losari",category:"Kuliner",type:"onsite",
+   area:"Wajo",address:"Pantai Losari, Makassar",
+   lat:-5.1425,lng:119.4044,salary:35000,salaryUnit:"hari",schedule:"Malam",weeklyHours:24,
+   phone:"6281245566778",posted:6,tags:["Server","F&B","Seafood"],remote:false,
+   desc:"Membantu pelayanan & pengantar makanan di restoran seafood tepi pantai. Shift malam 17:00-23:00. Pemandangan sunset bonus!",
+   duties:["Setup meja pelanggan","Pengantar pesanan","Membersihkan meja","Bantu dapur saat rush"]},
+  {id:18,title:"Bartender Asisten",company:"Sky Lounge Makassar",category:"Kuliner",type:"onsite",
+   area:"Tanjung Bunga",address:"Jl. Metro Tanjung Bunga, Makassar",
+   lat:-5.1800,lng:119.4250,salary:55000,salaryUnit:"hari",schedule:"Malam",weeklyHours:20,
+   phone:"6281247788990",posted:1,tags:["Bartender","Mocktail","Bar"],remote:false,
+   desc:"Membantu bartender utama membuat mocktail & minuman non-alkohol. Usia 19+, penampilan rapi. Shift malam 18:00-01:00.",
+   duties:["Prep bahan bar","Meresep mocktail","Merapikan bar","Service meja lounge"]},
+  {id:19,title:"Asisten Dosen Riset",company:"Fakultas Teknik UNM",category:"Pendidikan",type:"onsite",
+   area:"Parangtambung",address:"Kampus UNM Parangtambung, Makassar",
+   lat:-5.1867,lng:119.4478,salary:1800000,salaryUnit:"bulan",schedule:"Fleksibel",weeklyHours:18,
+   phone:"6281100889900",posted:9,tags:["Riset","Asisten","Akademik"],remote:false,
+   desc:"Membantu dosen dalam input data riset, olah data Excel/SPSS, dan drafting laporan. Mahasiswa S1 minimal semester 5 IPK 3.5+.",
+   duties:["Input & cleaning data","Drafting laporan riset","Literatur review","Presentasi progress bulanan"]},
+  {id:20,title:"Resepsionis Klinik Gigi",company:"Klinik Gigi Sehat BTP",category:"Lainnya",type:"onsite",
+   area:"Tamalanrea",address:"Bumi Tamalanrea Permai (BTP), Makassar",
+   lat:-5.1300,lng:119.4900,salary:1300000,salaryUnit:"bulan",schedule:"Sore",weeklyHours:25,
+   phone:"6281242233445",posted:4,tags:["Resepsionis","Admin","Klinik"],remote:false,
+   desc:"Menerima pasien, jadwal dokter, dan administrasi pembayaran. Shift sore 13:00-19:00. Penampilan rapi & komunikatif.",
+   duties:["Pendaftaran pasien","Penjadwalan dokter","Kasir pembayaran","Reminder pasien via WA"]},
+  {id:21,title:"Photographer Produk",company:"Somba Fashion Store",category:"Kreatif",type:"onsite",
+   area:"Wajo",address:"Jl. Somba Opu No.50, Makassar",
+   lat:-5.1400,lng:119.4050,salary:40000,salaryUnit:"hari",schedule:"Fleksibel",weeklyHours:16,
+   phone:"6281241122335",posted:5,tags:["Foto","Produk","Editing"],remote:false,
+   desc:"Memotret produk fashion untuk kebutuhan katalog online. Bawa kamera sendiri (DSLR/Mirrorless). Wajib paham lighting & editing Lightroom.",
+   duties:["Foto 30 produk/shift","Editing & retouch ringan","Upload ke cloud","Pemeliharaan background studio"]},
+  {id:22,title:"Driver Ojek Online Part-Time",company:"Mitara Driver Komunitas",category:"Logistik",type:"onsite",
+   area:"Tello",address:"Base Tello Jaya, Makassar",
+   lat:-5.1500,lng:119.4500,salary:0,salaryUnit:"komisi",schedule:"Fleksibel",weeklyHours:20,
+   phone:"6281246655440",posted:7,tags:["Driver","Ojek","Online"],remote:false,
+   desc:"Berkontribusi sebagai driver ojek online komunitas (lebih fleksibel & ramah mahasiswa). Penghasilan 80% dari tarif. Punya motor & SIM C.",
+   duties:["Pilih order via app","Antar penumpang aman","Jaga rating bintang 5","Maintenance motor sendiri"]}
+];
+
+/* ===================== STATE ===================== */
+let userLoc = null; // {lat,lng} | null
+// Bookmarks come from localStorage (untrusted) — sanitize before use.
+let bookmarks = sanitizeBookmarks(JSON.parse(localStorage.getItem('myloker_bm') || '[]'));
+let viewMode = 'all'; // 'all' | 'saved'
+let typeFilter = '';
+
+/* ===================== HELPERS ===================== */
+
+/** Shorthand for document.getElementById.
+ *  @param {string} id @returns {HTMLElement|null} */
+function $(id){return document.getElementById(id)}
+
+/**
+ * Escape a value for safe insertion as HTML text OR inside a quoted attribute.
+ * Defends against XSS when interpolating data into innerHTML template strings.
+ * Today JOBS is a trusted internal array, but this keeps the render path safe
+ * if data ever arrives from user input or an external feed (defense-in-depth).
+ * @param {*} s - value to escape (coerced to string)
+ * @returns {string}
+ */
+function esc(s){
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+/** Format a salary amount according to its unit.
+ *  @param {number} n - salary amount
+ *  @param {string} unit - 'bulan'|'hari'|'jam'|'event'|'dokumen'|'komisi'
+ *  @returns {string} */
+function fmtMoney(n,unit){
+  if(unit==='komisi') return 'Komisi 80%';
+  if(unit==='event') return 'Rp '+n.toLocaleString('id-ID')+' /event';
+  if(unit==='dokumen') return 'Rp '+n.toLocaleString('id-ID')+' /dokumen';
+  if(unit==='jam') return 'Rp '+n.toLocaleString('id-ID')+' /jam';
+  if(unit==='hari') return 'Rp '+n.toLocaleString('id-ID')+' /hari';
+  return 'Rp '+n.toLocaleString('id-ID')+' /bln';
+}
+
+/** Great-circle distance between two lat/lng points (haversine formula).
+ *  @param {{lat:number,lng:number}} a @param {{lat:number,lng:number}} b
+ *  @returns {number} distance in km */
+function haversine(a,b){
+  const R=6371, toRad=d=>d*Math.PI/180;
+  const dLat=toRad(b.lat-a.lat), dLng=toRad(b.lng-a.lng);
+  const x=Math.sin(dLat/2)**2 + Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.sin(dLng/2)**2;
+  return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+}
+
+/** Distance from the user to a job, or null if location is unknown.
+ *  @param {object} job @returns {number|null} */
+function distanceOf(job){
+  if(!userLoc) return null;
+  return haversine(userLoc,{lat:job.lat,lng:job.lng});
+}
+
+/** Human-readable distance label. @param {number|null} km @returns {string} */
+function fmtDist(km){
+  if(km===null||km===undefined) return '—';
+  if(km<1) return Math.round(km*1000)+' m';
+  return km.toFixed(km<10?1:0)+' km';
+}
+
+/** Relative posting-time label. @param {number} days @returns {string} */
+function postedLabel(days){
+  if(days===0) return 'Hari ini';
+  if(days===1) return 'Kemarin';
+  if(days<7) return days+' hari lalu';
+  if(days<14) return '1 minggu lalu';
+  return Math.floor(days/7)+' minggu lalu';
+}
+
+/** Hex color for a category badge. Returns only from a fixed map of trusted hex
+ *  values, so the result is safe to interpolate into inline `style`. */
+function colorFor(cat){
+  const map={Kuliner:'#f59e0b',Pendidikan:'#22d3ee',Digital:'#a78bfa',Retail:'#34d399',
+    Event:'#fb7185',Kreatif:'#f472b6',Logistik:'#60a5fa',Lainnya:'#94a3b8'};
+  return map[cat]||'#60a5fa';
+}
+
+/** Two-letter initials from a company name. Result is escaped because it is
+ *  interpolated into innerHTML. @param {string} name @returns {string} */
+function initials(name){
+  return esc(name.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase());
+}
+
+/**
+ * Build a WhatsApp deep link to apply for a job. The phone number is sanitized
+ * to digits only and length-validated; if invalid a '#' fallback is returned so
+ * the anchor never points to an unexpected host.
+ * @param {object} job @returns {string} wa.me URL or '#'
+ */
+function waLink(job){
+  const phone=String(job.phone||'').replace(/\D/g,'');
+  if(!/^\d{8,15}$/.test(phone)) return '#';
+  const msg=encodeURIComponent(
+    `Halo ${job.company}, saya tertarik melamar lowongan "${job.title}" yang saya lihat di my loker. Mohon info lebih lanjut untuk proses lamaran. Terima kasih 🙏`);
+  return `https://wa.me/${phone}?text=${msg}`;
+}
+
+/**
+ * Sanitize raw search-box input: strip control chars, trim, cap length, and
+ * lower-case for case-insensitive substring matching.
+ * @param {*} raw @returns {string}
+ */
+function sanitizeQuery(raw){
+  return String(raw||'').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,80).toLowerCase();
+}
+
+/** Validate a latitude/longitude pair is finite and in range.
+ *  @param {*} lat @param {*} lng @returns {boolean} */
+function isValidCoord(lat,lng){
+  return typeof lat==='number'&&typeof lng==='number'
+    &&isFinite(lat)&&isFinite(lng)
+    &&lat>=-90&&lat<=90&&lng>=-180&&lng<=180;
+}
+
+/**
+ * Coerce an untrusted value (from dataset attributes, localStorage, etc.) into a
+ * positive integer within a sane range, or NaN if invalid.
+ * @param {*} v @returns {number} integer, or NaN
+ */
+function toInt(v){
+  const n=Number(v);
+  return Number.isInteger(n)&&n>0&&n<=1e6 ? n : NaN;
+}
+
+/**
+ * Sanitize the bookmarks array loaded from localStorage: keep only positive
+ * integers within range and cap the count to bound memory.
+ * @param {*} raw @returns {number[]}
+ */
+function sanitizeBookmarks(raw){
+  if(!Array.isArray(raw)) return [];
+  return raw.map(toInt).filter(n=>!Number.isNaN(n)).slice(0,500);
+}
+
+/* ===================== INIT FILTERS ===================== */
+function populateFilters(){
+  const cats=[...new Set(JOBS.map(j=>j.category))].sort();
+  const areas=[...new Set(JOBS.map(j=>j.area))].sort();
+  cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;$('cat').appendChild(o)});
+  areas.forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;$('area').appendChild(o)});
+}
+function populateStats(){
+  $('stJobs').textContent=JOBS.length;
+  $('stCo').textContent=new Set(JOBS.map(j=>j.company)).size;
+  $('stCat').textContent=new Set(JOBS.map(j=>j.category)).size;
+  $('stArea').textContent=new Set(JOBS.map(j=>j.area)).size;
+}
+
+/* ===================== GEOLOCATION ===================== */
+/** Store the user's location and re-render. Coordinates are validated before use.
+ *  @param {number} lat @param {number} lng @param {string} [label] */
+function setLocation(lat,lng,label){
+  if(!isValidCoord(lat,lng)){ toast('Koordinat lokasi tidak valid'); return; }
+  userLoc={lat,lng};
+  $('locText').textContent=label || (lat.toFixed(4)+', '+lng.toFixed(4));
+  $('locBtn').style.display='none';
+  render();
+}
+/** Request the browser's geolocation; on success store it, on failure fall back
+ *  to central Makassar so sorting-by-distance still works. */
+function requestLoc(){
+  if(!navigator.geolocation){toast('Browser tidak mendukung lokasi');return}
+  const btn=$('locateBtn'); btn.disabled=true; const orig=btn.innerHTML; btn.innerHTML='⏳ Mengambil lokasi...';
+  navigator.geolocation.getCurrentPosition(
+    pos=>{ setLocation(pos.coords.latitude,pos.coords.longitude,'Lokasi Anda (akurat)'); btn.disabled=false; btn.innerHTML=orig; toast('Lokasi aktif — lowongan diurutkan dari terdekat'); },
+    err=>{
+      btn.disabled=false; btn.innerHTML=orig;
+      // Fallback: pusat kota Makassar (Pantai Losari)
+      setLocation(-5.1425,119.4044,'Pusat Makassar (default)');
+      toast('Lokasi ditolak — pakai pusat Makassar. Klik lagi untuk coba.');
+    },
+    {enableHighAccuracy:true,timeout:10000,maximumAge:60000}
+  );
+}
+
+/* ===================== RENDER ===================== */
+/** Apply current filter/sort state to JOBS and return the filtered list. */
+function getFiltered(){
+  const q=sanitizeQuery($('search').value);
+  const cat=$('cat').value;
+  const area=$('area').value;
+  const sched=$('sched').value;
+  const distRaw=parseFloat($('dist').value);
+  const distMax=Number.isFinite(distRaw)&&distRaw>0 ? distRaw : null;
+  const sort=$('sort').value;
+  let list=JOBS.filter(j=>{
+    if(viewMode==='saved' && !bookmarks.includes(j.id)) return false;
+    if(cat && j.category!==cat) return false;
+    if(area && j.area!==area) return false;
+    if(sched && j.schedule!==sched) return false;
+    if(typeFilter && (typeFilter==='remote'? !j.remote : j.remote)) return false;
+    if(q){
+      const hay=(j.title+' '+j.company+' '+j.area+' '+j.tags.join(' ')+' '+j.category).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    if(distMax!==null){
+      const d=distanceOf(j);
+      if(d===null || d>distMax) return false;
+    }
+    return true;
+  });
+  if(sort==='dist'){
+    list.sort((a,b)=>{
+      const da=distanceOf(a)??Infinity, db=distanceOf(b)??Infinity;
+      return da-db;
+    });
+  } else if(sort==='recent'){ list.sort((a,b)=>a.posted-b.posted) }
+  else if(sort==='salary'){ list.sort((a,b)=>salaryMonthly(b)-salaryMonthly(a)) }
+  else if(sort==='title'){ list.sort((a,b)=>a.title.localeCompare(b.title,'id')) }
+  return list;
+}
+/** Approximate monthly-equivalent salary for sort comparison. @param {object} j @returns {number} */
+function salaryMonthly(j){
+  if(j.salaryUnit==='bulan') return j.salary;
+  if(j.salaryUnit==='jam') return j.salary*j.weeklyHours*4;
+  if(j.salaryUnit==='hari') return j.salary*(j.weeklyHours/5)*30/4*4; // approx
+  if(j.salaryUnit==='event') return j.salary*4;
+  if(j.salaryUnit==='dokumen') return j.salary*8;
+  return 0;
+}
+/** Build the HTML string for a single job card. All data is escaped via esc(). */
+function cardHTML(job){
+  const d=distanceOf(job);
+  const bm=bookmarks.includes(job.id);
+  const grad='linear-gradient(135deg,'+colorFor(job.category)+',#3b82f6)';
+  const tagHTML=job.tags.slice(0,2).map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+  const distHTML=d!==null?`<span class="tag dist">📍 ${esc(fmtDist(d))}</span>`:'';
+  return `<div class="card" data-id="${job.id}">
+    <button class="bm-btn ${bm?'active':''}" data-bm="${job.id}" aria-label="Simpan lowongan">
+      <svg viewBox="0 0 24 24" fill="${bm?'currentColor':'none'}" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <div class="card-top">
+      <div class="avatar" style="background:${grad}">${initials(job.company)}</div>
+      <div class="card-meta">
+        <div class="co">${esc(job.company)}</div>
+        <h3>${esc(job.title)}</h3>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag cat">${esc(job.category)}</span>
+      ${tagHTML}
+      ${distHTML}
+    </div>
+    <div class="info">
+      <div><span class="k">Gaji</span><span class="v">${esc(fmtMoney(job.salary,job.salaryUnit))}</span></div>
+      <div><span class="k">Jadwal</span><span class="v">${esc(job.schedule)}</span></div>
+      <div><span class="k">Area</span><span class="v">${esc(job.area)}</span></div>
+      <div><span class="k">Jam/minggu</span><span class="v">${job.weeklyHours} jam</span></div>
+    </div>
+    <div class="card-foot">
+      <span class="posted">${esc(postedLabel(job.posted))}</span>
+      <button class="detail-btn" data-detail="${job.id}">Detail →</button>
+    </div>
+  </div>`;
+}
+function render(){
+  const list=getFiltered();
+  const grid=$('grid');
+  if(list.length===0){
+    grid.innerHTML=`<div class="empty" style="grid-column:1/-1">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <h3>Tidak ada lowongan cocok</h3>
+      <p>Coba ubah kata kunci, kategori, atau jarak. Aktifkan lokasi untuk hasil terdekat.</p>
+    </div>`;
+  } else {
+    grid.innerHTML=list.map(cardHTML).join('');
+  }
+  $('resCount').textContent='· '+list.length+' lowongan';
+  const sortVal=$('sort').value;
+  let info='';
+  if(sortVal==='dist' && userLoc) info='Diurutkan dari lokasi Anda';
+  else if(sortVal==='dist') info='Aktifkan lokasi untuk urutan terdekat';
+  else if(sortVal==='recent') info='Diurutkan terbaru';
+  else if(sortVal==='salary') info='Diurutkan gaji tertinggi';
+  else if(sortVal==='title') info='Diurutkan A→Z';
+  $('sortInfo').textContent=info;
+  updateBmDot();
+}
+function updateBmDot(){
+  $('bmDot').style.display = bookmarks.length? 'block':'none';
+  if(bookmarks.length) $('bmDot').textContent=bookmarks.length;
+}
+
+/* ===================== MODAL ===================== */
+/** Open the detail modal for a job by id. All interpolated data is escaped; the
+ *  map iframe URL is built from validated numeric coords. */
+function openModal(id){
+  const j=JOBS.find(x=>x.id===id); if(!j) return;
+  const d=distanceOf(j);
+  const bm=bookmarks.includes(j.id);
+  // Clamp map viewport around the job coords (defensive: validated & bounded).
+  const lat=isValidCoord(j.lat,j.lng)? j.lat : -5.1425;
+  const lng=isValidCoord(j.lat,j.lng)? j.lng : 119.4044;
+  const mapSrc=`https://www.openstreetmap.org/export/embed.html?bbox=${(lng-0.008).toFixed(6)}%2C${(lat-0.006).toFixed(6)}%2C${(lng+0.008).toFixed(6)}%2C${(lat+0.006).toFixed(6)}&layer=mapnik&marker=${lat.toFixed(6)}%2C${lng.toFixed(6)}`;
+  const tagHTML=j.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+  const distHTML=d!==null?`<span class="tag dist">📍 ${esc(fmtDist(d))} dari Anda</span>`:'';
+  const waUrl=waLink(j);
+  const waRel = waUrl==='#' ? '' : 'target="_blank" rel="noopener"';
+  $('modal').innerHTML=`
+    <div class="modal-head">
+      <button class="close" id="closeModal" aria-label="Tutup">✕</button>
+      <div class="row">
+        <div class="avatar" style="background:linear-gradient(135deg,${colorFor(j.category)},#3b82f6)">${initials(j.company)}</div>
+        <div style="flex:1;padding-right:30px">
+          <div class="co">${esc(j.company)}</div>
+          <h2>${esc(j.title)}</h2>
+          <div class="m-tags" style="margin-top:10px">
+            <span class="tag cat">${esc(j.category)}</span>
+            <span class="tag">${j.remote?'Remote':'On-site'}</span>
+            ${tagHTML}
+            ${distHTML}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="m-grid">
+        <div class="m-cell"><div class="k">Gaji</div><div class="v">${esc(fmtMoney(j.salary,j.salaryUnit))}</div></div>
+        <div class="m-cell"><div class="k">Jadwal</div><div class="v">${esc(j.schedule)} · ${j.weeklyHours} jam/mgg</div></div>
+        <div class="m-cell"><div class="k">Area</div><div class="v">${esc(j.area)}</div></div>
+        <div class="m-cell"><div class="k">Diposting</div><div class="v">${esc(postedLabel(j.posted))}</div></div>
+        <div class="m-cell full"><div class="k">Lokasi</div><div class="v">${esc(j.address)}</div></div>
+      </div>
+      <div class="m-map"><iframe loading="lazy" src="${mapSrc}"></iframe></div>
+      <div class="m-section">
+        <h4>Deskripsi</h4>
+        <p>${esc(j.desc)}</p>
+      </div>
+      <div class="m-section">
+        <h4>Tugas Utama</h4>
+        <ul>${j.duties.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+      </div>
+      <div class="m-section">
+        <h4>Syarat & Catatan</h4>
+        <ul>
+          <li>Mahasiswa aktif, usia 18-25 tahun (sebagian lowongan fleksibel).</li>
+          <li>Bersedia mengikuti jadwal & lokasi yang tertera.</li>
+          <li>Melamar langsung via WhatsApp — tidak ada biaya pendaftaran.</li>
+          <li>my loker tidak memungut biaya apapun dari pelamar atau perusahaan.</li>
+        </ul>
+      </div>
+      <div class="m-actions">
+        <button class="btn btn-outline" id="bmModal">${bm?'🔖 Tersimpan':'🔖 Simpan'}</button>
+        <a class="btn btn-primary" href="${esc(waUrl)}" ${waRel}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.043z"/></svg>
+          Lamar via WhatsApp
+        </a>
+      </div>
+    </div>
+  `;
+  $('overlay').classList.add('show');
+  document.body.style.overflow='hidden';
+  $('closeModal').onclick=closeModal;
+  $('bmModal').onclick=()=>toggleBookmark(j.id);
+}
+function closeModal(){ $('overlay').classList.remove('show'); document.body.style.overflow=''; }
+
+/* ===================== BOOKMARK ===================== */
+/** Toggle a job in/out of the bookmarks list and persist (sanitized) to localStorage. */
+function toggleBookmark(id){
+  const safeId=toInt(id);
+  if(Number.isNaN(safeId)) return;
+  const i=bookmarks.indexOf(safeId);
+  if(i>=0){ bookmarks.splice(i,1); toast('Dihapus dari tersimpan'); }
+  else { bookmarks.push(safeId); toast('Tersimpan ke daftar favorit'); }
+  localStorage.setItem('myloker_bm',JSON.stringify(bookmarks));
+  // update UI
+  document.querySelectorAll('[data-bm="'+safeId+'"]').forEach(b=>{
+    const on=bookmarks.includes(safeId);
+    b.classList.toggle('active',on);
+    b.querySelector('svg').setAttribute('fill',on?'currentColor':'none');
+  });
+  if(viewMode==='saved') render();
+  updateBmDot();
+  const bmModal=$('bmModal'); if(bmModal){ bmModal.textContent = bookmarks.includes(safeId)?'🔖 Tersimpan':'🔖 Simpan'; }
+}
+
+/* ===================== TOAST ===================== */
+let toastT;
+/** Show a transient toast message. @param {string} msg */
+function toast(msg){
+  $('toastText').textContent=msg;
+  $('toast').classList.add('show');
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>$('toast').classList.remove('show'),2600);
+}
+
+/* ===================== EVENTS ===================== */
+function bindEvents(){
+  ['search','cat','dist','sort','area','sched'].forEach(id=>$(id).addEventListener('input',render));
+  $('typeSeg').querySelectorAll('button').forEach(b=>{
+    b.onclick=()=>{
+      $('typeSeg').querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      typeFilter=b.dataset.v;
+      render();
+    };
+  });
+  $('locateBtn').onclick=requestLoc;
+  $('locBtn').onclick=requestLoc;
+  $('navBookmark').onclick=()=>{
+    if(viewMode==='saved'){
+      viewMode='all';
+      $('navBookmark').querySelector('.label').textContent='Tersimpan';
+    } else {
+      viewMode='saved';
+      $('navBookmark').querySelector('.label').textContent='Semua lowongan';
+      if(bookmarks.length===0) toast('Belum ada lowongan tersimpan — klik 🔖 di kartu');
+    }
+    render();
+    document.getElementById('lowongan').scrollIntoView({behavior:'smooth'});
+  };
+  // Delegate clicks for cards. All ids from dataset are validated via toInt.
+  $('grid').addEventListener('click',e=>{
+    const bm=e.target.closest('[data-bm]');
+    if(bm){ const id=toInt(bm.dataset.bm); if(!Number.isNaN(id)) toggleBookmark(id); return; }
+    const dt=e.target.closest('[data-detail]');
+    if(dt){ const id=toInt(dt.dataset.detail); if(!Number.isNaN(id)) openModal(id); return; }
+    const card=e.target.closest('.card');
+    if(card){ const id=toInt(card.dataset.id); if(!Number.isNaN(id)) openModal(id); }
+  });
+  $('overlay').addEventListener('click',e=>{ if(e.target.id==='overlay') closeModal(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+}
+
+/* ===================== BOOT ===================== */
+populateFilters();
+populateStats();
+bindEvents();
+render();
+</script>
+</body>
+</html>
